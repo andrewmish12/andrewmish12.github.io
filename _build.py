@@ -181,7 +181,7 @@ def home():
   <p class="mono dim boot">LLM Implementation Engineer · Founder · Auburn University</p>
   <h1>I'm Andrew Mish.</h1>
   <p class="lead">I love making my ideas real. I'm a freshman at Auburn and an LLM Implementation Engineer Intern at SilverStay, where I automate hospital discharge work. On the side, I build apps I actually use and keep 100+ business ideas in my notes app. Here's all of my work:</p>
-  <div class="cta cta-grid"><a class="btn" href="silverstay.html">See my hospital work</a><a class="btn" href="Andrew_Mish_Resume.pdf" target="_blank" rel="noopener">My resume</a><a class="btn email" href="mailto:{PROFILE["email"]}?subject=Automating%20our%20team%27s%20work">Email me</a></div>
+  <div class="cta cta-grid"><a class="btn" href="#work">See my work</a><a class="btn" href="Andrew_Mish_Resume.pdf" target="_blank" rel="noopener">My resume</a><a class="btn email" href="mailto:{PROFILE["email"]}?subject=Automating%20our%20team%27s%20work">Email me</a></div>
   <a class="li-link" href="{PROFILE["linkedin"]}" target="_blank" rel="noopener"><span class="li-ico">in</span>Connect with me on LinkedIn →</a>
   <p class="now-line"><i></i>Now: LLM Implementation Engineer Intern at SilverStay · Freshman at Auburn</p>
  </div>

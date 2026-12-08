@@ -80,6 +80,9 @@ PROJECTS = [
 ("Daily active-patient report", "Built the original report, grouped by tier and medically-ready status. It saved care navigators hours of digging"),
 ("Daily metrics pipeline", "Calculates census, length of stay and discharges every morning, so leadership tracks them without building reports by hand"),
 ("Navigator AI", "The census app our team designed and built early versions of. It saves care navigators 3+ hours a day"),
+("Contract review bot", "Claude reviews hospital contracts and flags cost, timeline and exit-term mismatches before sign-off. In pilot"),
+("Morning brief", "Pulls open cases from Freshdesk, has Claude summarize what needs attention, and posts to Slack every weekday at 6:30 AM"),
+("Frontline feedback bot", "A /frontline Slack command so frontline staff can send feedback in seconds, with redaction built in"),
 ("Daily PDF worklists", "Morning reports emailed at 7:30 AM. I adapted the set for a second hospital"),
 ("Claude AI tools", "15+ tools built with care navigators for notes, audits and search"),
 ("AppSheet app", "Mobile data-entry app on top of a tracking sheet, built for a care manager"),
@@ -101,6 +104,10 @@ PROJECTS = [
 "<div class='build'><h4>Daily active-patient report</h4><p>I built the original version of the team’s daily active-patient report: every patient grouped by triage tier and whether they’re medically ready to leave. Before it, care navigators dug through the census by hand to find who needed attention. It saved them hours.</p></div>"
 "<div class='build'><h4>Daily metrics pipeline</h4><p>An Apps Script job that runs every morning and calculates census, length of stay and discharges, for all patients and for complex cases, broken out by unit. Leadership uses it to track length of stay without anyone building a report by hand.</p></div>"
 "<div class='build'><h4>Navigator AI</h4><p>Navigator AI is the census app our care navigators work in every day, and it saves them 3+ hours a day. Our team designed all of it and built the early versions; we brought in a development partner to code the production app because we didn’t have the engineers. It grew out of the daily active-patient report I built, and I built the Mixpanel dashboard that tracks how much it’s used.</p></div>"
+"<div class='build'><h4>Contract review bot</h4><p>An Apps Script bot that uses Claude to review hospital contract summaries and addendums and flag mismatches in cost, timeline and exit terms before anyone signs off. Names are stripped out before anything goes to the AI and checked again after. Running as a pilot.</p></div>"
+"<div class='build'><h4>Morning brief</h4><p>Pulls open cases from Freshdesk, has Claude summarize what needs attention, and posts a brief to Slack every weekday at 6:30 AM. The format is approved and it’s rolling out to the team.</p></div>"
+"<div class='build'><h4>Frontline feedback bot</h4><p>A /frontline Slack command so frontline staff can send feedback in seconds, with redaction built in. It works end to end and goes live once its Jira connection is set up.</p></div>"
+"<div class='build'><h4>Reliability fixes</h4><p>A data sync had quietly added almost no rows for 12 days at two sites because daylight saving broke a timestamp match. I fixed it and backfilled the missing days. I also deleted a broken trigger that had failed on every edit for almost a year (about 200 failure emails), and fixed a date pop-up that errored on a hospital’s tracking sheet.</p></div>"
 "<div class='build'><h4>Daily PDF worklists</h4><p>Morning worklist PDFs, emailed automatically at 7:30 AM. I adapted an existing set of reports for a second hospital. The test runs covered 28 patients.</p></div>"
 "<div class='build'><h4>Claude AI tools</h4><p>15+ Claude tools built with care navigators: a case-note assistant, a progress-note auditor, a search tool for internal resources and a long-term-care placement navigator.</p></div>"
 "<div class='build'><h4>AppSheet data-entry app</h4><p>A mobile app on top of a care-coordination sheet: a list of active patients, a notes form, a one-tap discharge button, and a new-patient form that checks for duplicate IDs. It's a working prototype; it's not rolled out yet.</p></div>"
@@ -157,14 +164,14 @@ PROJECTS = [
 "proof": ["<figure class='panel pimg phone-shot'><img src='au-dining-screenshot.jpg' alt='The real app on my phone: all three halls, every meal and live hours' loading='lazy'><figcaption>The real app on my phone: all three halls, every meal and live hours</figcaption></figure>"],
 "title": "AU Dining",
 "kicker": "All three Auburn dining hall menus in one place, organized the way they should be, with calories and protein built in.",
-"card": "The Edge, Tiger Zone and Wellness Kitchen menus in one app, with calorie and protein filters and meal building. Two beta testers are using it now.",
+"card": "The Edge, Tiger Zone and Wellness Kitchen menus in one app, with calorie and protein filters and meal building. 6 students use it now.",
 "when": "2026 – Present", "role": "Solo builder",
 "stack": ["Google Apps Script", "Auburn dining data", "Web app"],
 "sections": [
 ("Why I built it",
 "<p>I just wanted to see all three dining hall menus at once. The Edge, Tiger Zone and Wellness Kitchen were each on a different website, and they were organized in the worst way possible. So I built one place that shows all three, cleanly.</p>"
 "<p>Once that worked, I kept going: calories, protein, filters and building meals.</p>"
-"<p>Now <b>two people are beta testing it</b> besides me, so I'm getting real feedback from people who aren't me.</p>"),
+"<p>Now <b>6 students use it</b>, so I'm getting real feedback from people who aren't me.</p>"),
 ("What it does",
 "<ul class='feat'>"
 "<li><b>All three halls in one place</b>: The Edge, Tiger Zone and Wellness Kitchen, pulled live from Auburn's own dining data when you open the app</li>"
@@ -172,16 +179,20 @@ PROJECTS = [
 "<li><b>Filters</b>: vegetarian, vegan, made without gluten, high protein (20g+), and a calorie range</li>"
 "<li><b>Where to Go</b>: ranks the halls by walking distance, your class schedule and the foods you like</li>"
 "<li><b>Build My Plate</b>: builds a meal close to your calorie target</li>"
+"<li><b>Search</b> across every hall and every meal at once</li>"
+"<li><b>Nutrition tracker</b> with an “I ate this” log for each plate</li>"
+"<li><b>Foods you love</b>: star a dish and get an email the morning it’s served, with an on/off switch for alerts</li>"
+"<li><b>Drinks</b> section, so you can see what’s on tap too</li>"
 "<li><b>Station alerts</b>: a morning email if Auburn adds, removes or renames a station</li>"
 "</ul>"
 "<p>It's on my phone's home screen as an app, and everything saves on your phone with no account needed.</p>" + VIBE),
 ],
 "demo": None,
-"results": [("3","dining halls in one place"),("2","beta testers using it"),("Live","menus when you open it")],
+"results": [("3","dining halls in one place"),("6","students using it"),("Live","menus when you open it")],
 "honest":
 "<p>Version one got way too crowded. I kept piling on features until it was overwhelming, so I redesigned it around four simple tabs: Menus, For You, Schedule and Profile. That redesign is what made it actually usable.</p>"
 "<p>Pulling Auburn's real data fixed a lot too. I had typed-in hours that were wrong, and breakfast and dinner items were getting mixed together. Lesson: never hard-code something that already exists as real data.</p>",
-"next": "<p>Sync meal swipe balances automatically (right now it's a manual counter), move it to its own hosting so it feels like a real app, and grow from two beta testers to more students.</p>",
+"next": "<p>Sync meal swipe balances automatically (right now it's a manual counter), move it to its own hosting so it feels like a real app, and grow from 6 users to a lot more students.</p>",
 },
 # ================================================================ TIGER TRANSIT+
 {
@@ -234,6 +245,8 @@ PROJECTS = [
 "<li><b>Next 7 Days and Calendar</b>: everything due, starting today. Assignments posted in the last 2 days get a <b>New</b> badge, and I can add my own events that aren’t in Canvas.</li>"
 "<li><b>Missing work, done right</b>: tap the missing count to see what’s actually past due. Canvas sometimes flags things as missing before they’re due, so those don’t count until the due date passes.</li>"
 "<li><b>Ask AI</b>: a chat that reads my syllabi, assignment instructions, rubrics, modules, announcements and PDFs. Each class keeps its own saved chats, and a class chat can only see that class. I can talk to it with my voice. It explains, quizzes me and makes checklists. It's set up to tutor, not to do the work.</li>"
+"<li><b>Photos in chat</b>: attach a photo or screenshot of a problem, a slide or a whiteboard, and the AI works from it.</li>"
+"<li><b>Schedules to calendar</b>: paste a schedule, like my finals, and the AI adds every date to my calendar.</li>"
 "<li><b>Study sets</b>: turns a module into flashcards or a quiz, and cards I miss come back the next day. I can also just ask the AI to “make me flashcards.”</li>"
 "<li><b>Google Calendar sync</b>: every due date goes on my calendar, and it schedules study blocks before exams in my open evening time.</li>"
 "<li><b>Alerts</b>: it checks Canvas every 15 minutes and emails me or pings my phone when a new assignment posts. There's also a morning digest email.</li>"
@@ -244,8 +257,9 @@ PROJECTS = [
 "honest":
 "<p>The AI was the hardest part. At first it sat on \"Reading your Canvas\" forever. I debugged it with logs, testing one Gemini model at a time, and found the default model was overloaded: it took 55 seconds just to fail. Even the fastest free model takes about 20 seconds to answer, so for now the AI tab shows a timer and a Stop button.</p>"
 "<p>I also wanted the Canvas token to refresh itself automatically. Claude pushed back: Auburn makes tokens expire after 30 days so a leaked one stops working, and auto-refreshing defeats that. I agreed, and built a one-minute Token button instead.</p>"
-"<p>One bug taught me something: a chat about one class pulled in material from a different class. I locked each chat to its own class so that can’t happen.</p>",
-"next": "<p>Speed up the AI, and figure out how other Auburn students could use it with their own Canvas accounts.</p>",
+"<p>One bug taught me something: a chat about one class pulled in material from a different class. I locked each chat to its own class so that can’t happen.</p>"
+"<p>Another one: due times showed an hour off when I flew home to Maryland, because the app used my phone’s time zone. Now everything is pinned to Auburn time.</p>",
+"next": "<p>Lectures I record in <a href='clearlecture.html'>ClearLecture</a> saving straight into AU Grades, so the AI can study from them. Then speed up the AI, and figure out how other Auburn students could use it with their own Canvas accounts.</p>",
 },
 # ================================================================ CLEARLECTURE
 {
@@ -264,6 +278,9 @@ PROJECTS = [
 "<li><b>Replay any line</b>: tap a caption or hit “Replay last” to hear it read aloud in your AirPods.</li>"
 "<li><b>Read aloud live</b>: it can read every line as it comes in, and skips ahead so it never falls behind the professor.</li>"
 "<li><b>Accent setting</b>, saved right in the link, plus course vocabulary highlighting, caption size, a mic level check and a transcript download.</li>"
+"<li><b>Saved lectures</b>: a sidebar that saves every lecture automatically, with rename, delete and download.</li>"
+"<li><b>AI help on the student’s own free Gemini key</b>: a summary, “Fix errors” for words the captions got wrong, and “Explain this line.”</li>"
+"<li><b>Send to AU Grades</b>: a finished lecture goes straight into <a href='au-grades.html'>AU Grades</a> for that class.</li>"
 "<li><b>No install.</b> Works in Chrome, Edge and Safari.</li>"
 "</ul>" + VIBE),
 ],
@@ -271,7 +288,8 @@ PROJECTS = [
 "results": [("$0","to run"),("2","speech engines"),("0","installs needed")],
 "honest":
 "<p>Accents are the whole problem, and they’re hard. On a test with an Indian accent, the default US setting did badly. Switching the accent setting to India did much better. In a real lecture, accuracy was still weak and the read-aloud voice was too fast and robotic.</p>"
-"<p>I want it to cost me nothing to run, so instead of paying for a speech API, I added Whisper running in the browser, ranked the most natural voices first and slowed the default speed down. The Accurate engine still needs a real lecture test. On iPhone, it also stops listening when the screen locks.</p>",
+"<p>I want it to cost me nothing to run, so instead of paying for a speech API, I added Whisper running in the browser, ranked the most natural voices first and slowed the default speed down. The Accurate engine still needs a real lecture test. On iPhone, it also stops listening when the screen locks.</p>"
+"<p>The free AI tier is busy and limited to about 20 requests a day, so the AI features are tap-only instead of running on every line. I’m still testing them in real lectures.</p>",
 "next": "<p>Test the Accurate engine in a real lecture with AirPods, get it in front of students who need it, and build a native app if people use it. Always check a class’s recording policy first.</p>",
 },
 # ================================================================ FINANCE HUB
@@ -391,10 +409,11 @@ PROJECTS = [
 "<p>These trades go into a separate brokerage account that only exists for this project, so it never touches my main investments. Tiny trades under the $1 minimum build up until they're big enough. There's a cap on trade size, and anything it can't read gets flagged for me instead of guessed.</p>" + VIBE),
 ],
 "demo": "pipeline_trades",
-"results": [("6 hrs","between checks"),("100%","of trades confirmed by me"),("0","guesses on unreadable filings")],
+"results": [("0","missed checks since Aug 31 (one every 6 hrs)"),("100%","of trades confirmed by me"),("0","guesses on unreadable filings")],
 "honest":
 "<p>My first plan was to have the script place trades directly through the brokerage. I spent days fighting login and permission restrictions before giving up on that and switching to \"email me instructions, Claude executes, I confirm.\" It turned out to be the better design anyway, because I stay in the loop on every trade.</p>"
 "<p>Later, the House site started blocking my script as a bot. I fixed how it requests filings, and it’s been running again since.</p>"
+"<p>I also found a bug that silently dropped sales of stocks I’d never held. That’s fixed too.</p>"
 "<p>The other reality: filings can show up as late as 45 days after the trade, so you're always copying old moves. It's a great automation project. I wouldn't call it an investing edge.</p>"
 "<p class='note-sm'>Personal project using public data. Not investment advice.</p>",
 "next": "<p>Let it run long enough to compare it against just holding an index fund.</p>",
