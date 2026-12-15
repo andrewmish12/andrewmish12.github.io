@@ -160,7 +160,7 @@ PROJECTS = [
 },
 # ================================================================ ROLLINGRIDES
 {
-"slug": "rollingrides", "cat": "venture", "status": "building", "featured": True, "logo": "rollingrides-logo.svg",
+"slug": "rollingrides", "cat": "venture", "status": "building", "featured": True, "logo": "rollingrides-car.svg",
 "proof": ["<p class='note-sm'>Screenshots of the live demo. The rides, drivers and reviews are sample data.</p>" + SHOT("rollingrides-home.jpg", "The home page: rides to and from the Atlanta airport for about $20 a seat", phone=False) + SHOT("rollingrides-rides.jpg", "Rides as boarding-pass style cards", phone=False) + SHOT("rollingrides-trip.jpg", "One “Your trip” box built around your flight", phone=False)],
 "title": "RollingRides",
 "kicker": "Rides to and from the Atlanta airport with other Auburn students, for about $20 a seat instead of $150+.",
