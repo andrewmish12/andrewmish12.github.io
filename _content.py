@@ -158,6 +158,35 @@ PROJECTS = [
 "<p>The hard truth: Degree Works and Stellic already exist, and selling to a university can take one to two years. Twenty-two survey responses is a signal, not proof. The thing I have to get right is trust. A confident wrong answer here costs somebody a semester, so it has to show its work every time.</p>",
 "next": "<p>Build a working version on real Bulletin data, survey a bigger group of students, and get it in front of actual advisors.</p>",
 },
+# ================================================================ ROLLINGRIDES
+{
+"slug": "rollingrides", "cat": "venture", "status": "building", "featured": True, "logo": "rollingrides-logo.svg",
+"proof": ["<p class='note-sm'>Screenshots of the live demo. The rides, drivers and reviews are sample data.</p>" + SHOT("rollingrides-home.jpg", "The home page: rides to and from the Atlanta airport for about $20 a seat", phone=False) + SHOT("rollingrides-rides.jpg", "Rides as boarding-pass style cards", phone=False) + SHOT("rollingrides-trip.jpg", "One “Your trip” box built around your flight", phone=False)],
+"title": "RollingRides",
+"kicker": "Rides to and from the Atlanta airport with other Auburn students, for about $20 a seat instead of $150+.",
+"card": "An Auburn ↔ ATL airport carpool board for students. Split a ride with someone already headed there and pay about $20 instead of $150+ for an Uber.",
+"when": "Dec 2026 – Present", "role": "Founder, solo builder",
+"stack": ["React", "Vite", "Cloudflare Workers"],
+"sections": [
+("Why I’m building it",
+"<p>Every break, Auburn students pay $150+ for an Uber to the Atlanta airport, or about $65 for a shuttle that only runs at set times. Meanwhile, plenty of students drive the same 110 miles with empty seats.</p>"),
+("How it works",
+"<ul class='feat'>"
+"<li><b>Post a ride or a request</b>: drivers post empty seats, riders post the times they’re free and let drivers offer. Rides show up as boarding-pass style cards.</li>"
+"<li><b>One “Your trip” box built around your flight</b>: it works out when you should leave, and you can adjust it.</li>"
+"<li><b>Matching alerts</b> when a ride fits your trip.</li>"
+"<li><b>Know who you’re riding with</b>: reviews, a women-only option, a share page for parents, and what you have in common with the driver, like your major, hometown or even the same flight.</li>"
+"<li><b>Cost-share pricing</b>: the driver sets one price for the whole trip, never more than the drive costs (capped at $65), and riders split it evenly. Riders can offer less but never more, and there are no tips. That keeps it a carpool, not a paid ride service.</li>"
+"<li><b>Payments, planned</b>: your card is saved when a driver accepts you, you both confirm pickup, and you’re charged about halfway there. Cancel free until 24 hours before.</li>"
+"</ul>"),
+],
+"demo": None,
+"results": [("~$20","a seat, vs. $150+ for an Uber"),("$65","most a driver can charge for the whole trip"),("2","versions being tested side by side")],
+"honest":
+"<p>I dropped photo upload of boarding passes. Typing your flight in is simpler and more reliable.</p>"
+"<p>I’m testing two flows on separate sites: a classic ride board, and “fill in your trip, see your matches.” Both now use the same trip box. It’s still a demo: data only saves in your browser, and no real cards are charged.</p>",
+"next": "<p>Pick a flow, then add a shared database with Auburn email login, real payments, a lawyer review before any real money moves, and a real domain.</p>",
+},
 # ================================================================ AU DINING
 {
 "slug": "au-dining", "cat": "build", "status": "live", "featured": True, "logo": "au-dining-logo.png",
@@ -292,35 +321,6 @@ PROJECTS = [
 "<p>I want it to cost me nothing to run, so instead of paying for a speech API, I added Whisper running in the browser, ranked the most natural voices first and slowed the default speed down. The Accurate engine still needs a real lecture test. On iPhone, it also stops listening when the screen locks.</p>"
 "<p>The free AI tier is busy and limited to about 20 requests a day, so the AI features are tap-only instead of running on every line. I’m still testing them in real lectures.</p>",
 "next": "<p>Test the Accurate engine in a real lecture with AirPods, get it in front of students who need it, and build a native app if people use it. Always check a class’s recording policy first.</p>",
-},
-# ================================================================ ROLLINGRIDES
-{
-"slug": "rollingrides", "cat": "venture", "status": "building", "featured": True,
-"proof": ["<p class='note-sm'>Screenshots of the live demo. The rides, drivers and reviews are sample data.</p>" + SHOT("rollingrides-home.jpg", "The home page: rides to and from the Atlanta airport for about $20 a seat", phone=False) + SHOT("rollingrides-rides.jpg", "Rides as boarding-pass style cards", phone=False) + SHOT("rollingrides-trip.jpg", "One “Your trip” box built around your flight", phone=False)],
-"title": "RollingRides",
-"kicker": "Rides to and from the Atlanta airport with other Auburn students, for about $20 a seat instead of $150+.",
-"card": "An Auburn ↔ ATL airport carpool board for students. Split a ride with someone already headed there and pay about $20 instead of $150+ for an Uber.",
-"when": "Dec 2026 – Present", "role": "Founder, solo builder",
-"stack": ["React", "Vite", "Cloudflare Workers"],
-"sections": [
-("Why I’m building it",
-"<p>Every break, Auburn students pay $150+ for an Uber to the Atlanta airport, or about $65 for a shuttle that only runs at set times. Meanwhile, plenty of students drive the same 110 miles with empty seats.</p>"),
-("How it works",
-"<ul class='feat'>"
-"<li><b>Post a ride or a request</b>: drivers post empty seats, riders post the times they’re free and let drivers offer. Rides show up as boarding-pass style cards.</li>"
-"<li><b>One “Your trip” box built around your flight</b>: it works out when you should leave, and you can adjust it.</li>"
-"<li><b>Matching alerts</b> when a ride fits your trip.</li>"
-"<li><b>Know who you’re riding with</b>: reviews, a women-only option, a share page for parents, and what you have in common with the driver, like your major, hometown or even the same flight.</li>"
-"<li><b>Cost-share pricing</b>: the driver sets one price for the whole trip, never more than the drive costs (capped at $65), and riders split it evenly. Riders can offer less but never more, and there are no tips. That keeps it a carpool, not a paid ride service.</li>"
-"<li><b>Payments, planned</b>: your card is saved when a driver accepts you, you both confirm pickup, and you’re charged about halfway there. Cancel free until 24 hours before.</li>"
-"</ul>"),
-],
-"demo": None,
-"results": [("~$20","a seat, vs. $150+ for an Uber"),("$65","most a driver can charge for the whole trip"),("2","versions being tested side by side")],
-"honest":
-"<p>I dropped photo upload of boarding passes. Typing your flight in is simpler and more reliable.</p>"
-"<p>I’m testing two flows on separate sites: a classic ride board, and “fill in your trip, see your matches.” Both now use the same trip box. It’s still a demo: data only saves in your browser, and no real cards are charged.</p>",
-"next": "<p>Pick a flow, then add a shared database with Auburn email login, real payments, a lawyer review before any real money moves, and a real domain.</p>",
 },
 # ================================================================ CLAUDE DOOR
 {
