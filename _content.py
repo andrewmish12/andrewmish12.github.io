@@ -80,7 +80,7 @@ PROJECTS = [
 ("Daily active-patient report", "Built the original report, grouped by tier and medically-ready status. It saved care navigators hours of digging"),
 ("Daily metrics pipeline", "Calculates census, length of stay and discharges every morning, so leadership tracks them without building reports by hand"),
 ("Navigator AI", "The census app our team designed and built early versions of. It saves care navigators 3+ hours a day"),
-("Contract review bot", "Claude reviews hospital contracts and flags cost, timeline and exit-term mismatches before sign-off. In pilot"),
+("Contract review bot", "Claude reviews every hospital contract document the team submits and flags cost, timeline and exit-term mismatches. Live since Dec 10"),
 ("Morning brief", "Pulls open cases from Freshdesk, has Claude summarize what needs attention, and posts to Slack every weekday at 6:30 AM"),
 ("Frontline feedback bot", "A /frontline Slack command so frontline staff can send feedback in seconds, with redaction built in"),
 ("Daily PDF worklists", "Morning reports emailed at 7:30 AM. I adapted the set for a second hospital"),
@@ -104,10 +104,10 @@ PROJECTS = [
 "<div class='build'><h4>Daily active-patient report</h4><p>I built the original version of the team’s daily active-patient report: every patient grouped by triage tier and whether they’re medically ready to leave. Before it, care navigators dug through the census by hand to find who needed attention. It saved them hours.</p></div>"
 "<div class='build'><h4>Daily metrics pipeline</h4><p>An Apps Script job that runs every morning and calculates census, length of stay and discharges, for all patients and for complex cases, broken out by unit. Leadership uses it to track length of stay without anyone building a report by hand.</p></div>"
 "<div class='build'><h4>Navigator AI</h4><p>Navigator AI is the census app our care navigators work in every day, and it saves them 3+ hours a day. Our team designed all of it and built the early versions; we brought in a development partner to code the production app because we didn’t have the engineers. It grew out of the daily active-patient report I built, and I built the Mixpanel dashboard that tracks how much it’s used.</p></div>"
-"<div class='build'><h4>Contract review bot</h4><p>An Apps Script bot that uses Claude to review hospital contract summaries and addendums and flag mismatches in cost, timeline and exit terms before anyone signs off. Names are stripped out before anything goes to the AI and checked again after. Running as a pilot.</p></div>"
+"<div class='build'><h4>Contract review bot</h4><p>An Apps Script bot that uses Claude to review every hospital contract document the team submits, flagging mismatches in cost, timeline and exit terms. Live since Dec 10: each review goes to the person who submitted it and the team lead, and I get an instant alert if it ever crashes or a submission is missing info. Names are stripped out before anything goes to the AI and checked again after.</p></div>"
 "<div class='build'><h4>Morning brief</h4><p>Pulls open cases from Freshdesk, has Claude summarize what needs attention, and posts a brief to Slack every weekday at 6:30 AM. The format is approved and it’s rolling out to the team.</p></div>"
 "<div class='build'><h4>Frontline feedback bot</h4><p>A /frontline Slack command so frontline staff can send feedback in seconds, with redaction built in. It works end to end and goes live once its Jira connection is set up.</p></div>"
-"<div class='build'><h4>Reliability fixes</h4><p>A data sync had quietly added almost no rows for 12 days at two sites because daylight saving broke a timestamp match. I fixed it and backfilled the missing days. I also deleted a broken trigger that had failed on every edit for almost a year (about 200 failure emails), and fixed a date pop-up that errored on a hospital’s tracking sheet.</p></div>"
+"<div class='build'><h4>Reliability fixes</h4><p>A data sync had quietly added almost no rows for 12 days at two sites because daylight saving broke a timestamp match. I fixed it and backfilled the missing days. I also deleted a broken trigger that had failed on every edit for almost a year (about 200 failure emails), and fixed a date pop-up that errored on a hospital’s tracking sheet.</p><p>Later: I fixed the addendum generator so each new document’s link saves to the right place, and backfilled links for 88 past contracts. And I fixed a screening hand-off that silently skipped new patients unless one specific column was edited. It now works on either field and on pasted rows, with a guard against duplicates.</p></div>"
 "<div class='build'><h4>Daily PDF worklists</h4><p>Morning worklist PDFs, emailed automatically at 7:30 AM. I adapted an existing set of reports for a second hospital. The test runs covered 28 patients.</p></div>"
 "<div class='build'><h4>Claude AI tools</h4><p>15+ Claude tools built with care navigators: a case-note assistant, a progress-note auditor, a search tool for internal resources and a long-term-care placement navigator.</p></div>"
 "<div class='build'><h4>AppSheet data-entry app</h4><p>A mobile app on top of a care-coordination sheet: a list of active patients, a notes form, a one-tap discharge button, and a new-patient form that checks for duplicate IDs. It's a working prototype; it's not rolled out yet.</p></div>"
@@ -281,6 +281,7 @@ PROJECTS = [
 "<li><b>Saved lectures</b>: a sidebar that saves every lecture automatically, with rename, delete and download.</li>"
 "<li><b>AI help on the student’s own free Gemini key</b>: a summary, “Fix errors” for words the captions got wrong, and “Explain this line.”</li>"
 "<li><b>Send to AU Grades</b>: a finished lecture goes straight into <a href='au-grades.html'>AU Grades</a> for that class.</li>"
+"<li><b>Easy to read in class</b>: timestamps on every line, light and dark mode, and a phone layout with big buttons.</li>"
 "<li><b>No install.</b> Works in Chrome, Edge and Safari.</li>"
 "</ul>" + VIBE),
 ],
@@ -291,6 +292,62 @@ PROJECTS = [
 "<p>I want it to cost me nothing to run, so instead of paying for a speech API, I added Whisper running in the browser, ranked the most natural voices first and slowed the default speed down. The Accurate engine still needs a real lecture test. On iPhone, it also stops listening when the screen locks.</p>"
 "<p>The free AI tier is busy and limited to about 20 requests a day, so the AI features are tap-only instead of running on every line. I’m still testing them in real lectures.</p>",
 "next": "<p>Test the Accurate engine in a real lecture with AirPods, get it in front of students who need it, and build a native app if people use it. Always check a class’s recording policy first.</p>",
+},
+# ================================================================ ROLLINGRIDES
+{
+"slug": "rollingrides", "cat": "venture", "status": "building", "featured": True,
+"proof": ["<p class='note-sm'>Screenshots of the live demo. The rides, drivers and reviews are sample data.</p>" + SHOT("rollingrides-home.jpg", "The home page: rides to and from the Atlanta airport for about $20 a seat", phone=False) + SHOT("rollingrides-rides.jpg", "Rides as boarding-pass style cards", phone=False) + SHOT("rollingrides-trip.jpg", "One “Your trip” box built around your flight", phone=False)],
+"title": "RollingRides",
+"kicker": "Rides to and from the Atlanta airport with other Auburn students, for about $20 a seat instead of $150+.",
+"card": "An Auburn ↔ ATL airport carpool board for students. Split a ride with someone already headed there and pay about $20 instead of $150+ for an Uber.",
+"when": "Dec 2026 – Present", "role": "Founder, solo builder",
+"stack": ["React", "Vite", "Cloudflare Workers"],
+"sections": [
+("Why I’m building it",
+"<p>Every break, Auburn students pay $150+ for an Uber to the Atlanta airport, or about $65 for a shuttle that only runs at set times. Meanwhile, plenty of students drive the same 110 miles with empty seats.</p>"),
+("How it works",
+"<ul class='feat'>"
+"<li><b>Post a ride or a request</b>: drivers post empty seats, riders post the times they’re free and let drivers offer. Rides show up as boarding-pass style cards.</li>"
+"<li><b>One “Your trip” box built around your flight</b>: it works out when you should leave, and you can adjust it.</li>"
+"<li><b>Matching alerts</b> when a ride fits your trip.</li>"
+"<li><b>Know who you’re riding with</b>: reviews, a women-only option, a share page for parents, and what you have in common with the driver, like your major, hometown or even the same flight.</li>"
+"<li><b>Cost-share pricing</b>: the driver sets one price for the whole trip, never more than the drive costs (capped at $65), and riders split it evenly. Riders can offer less but never more, and there are no tips. That keeps it a carpool, not a paid ride service.</li>"
+"<li><b>Payments, planned</b>: your card is saved when a driver accepts you, you both confirm pickup, and you’re charged about halfway there. Cancel free until 24 hours before.</li>"
+"</ul>"),
+],
+"demo": None,
+"results": [("~$20","a seat, vs. $150+ for an Uber"),("$65","most a driver can charge for the whole trip"),("2","versions being tested side by side")],
+"honest":
+"<p>I dropped photo upload of boarding passes. Typing your flight in is simpler and more reliable.</p>"
+"<p>I’m testing two flows on separate sites: a classic ride board, and “fill in your trip, see your matches.” Both now use the same trip box. It’s still a demo: data only saves in your browser, and no real cards are charged.</p>",
+"next": "<p>Pick a flow, then add a shared database with Auburn email login, real payments, a lawyer review before any real money moves, and a real domain.</p>",
+},
+# ================================================================ CLAUDE DOOR
+{
+"slug": "claude-door", "cat": "build", "status": "live", "featured": True,
+"title": "Claude Door",
+"kicker": "My own 24/7 AI assistant on Telegram. It knows my projects and priorities, and it texts me first.",
+"card": "A personal AI assistant I text on Telegram. It knows my projects and priorities, sends me a 7 AM brief, and works with my laptop closed. It costs me $0.",
+"when": "Nov 2026 – Present", "role": "Solo builder",
+"stack": ["Google Apps Script", "Telegram Bot API", "Claude API", "Google Calendar", "Gmail"],
+"sections": [
+("Why I built it",
+"<p>My biggest time sink with AI was re-explaining myself in every new chat. So I wrote down everything an assistant would need to know: my projects, priorities, school and how I like to work. Claude Door puts that on my phone, and it works even when my laptop is closed.</p>"),
+("What it does",
+"<ul class='feat'>"
+"<li><b>Answers questions</b> using my own context files, so I never start from zero.</li>"
+"<li><b>Texts me first</b>: a 7 AM brief with my calendar, personal email, top priority and a daily nudge, plus a Sunday evening reminder to update this portfolio.</li>"
+"<li><b>Simple commands</b>: /brief, /pause, /resume, /status, /refresh.</li>"
+"</ul>"),
+("How it’s built",
+"<p>Google Apps Script checks Telegram for new messages every minute and answers with Claude Haiku, on my own API key. It costs me $0 to run.</p>"
+"<p><b>Security was part of the design.</b> It only answers my Telegram account, and anyone else who messages it gets logged. Keys live in Script Properties, not in the code. My SilverStay work stays out of it completely, because that data doesn’t belong in a chat app.</p>" + VIBE),
+],
+"demo": None,
+"results": [("24/7","even with my laptop closed"),("$0","to run"),("1","person it answers: me")],
+"honest":
+"<p>The first version used a webhook, where Telegram pushes each message to my script. Apps Script answers those with a redirect, Telegram treated that as a failure and retried forever, and every new message got stuck behind it. I switched to checking for messages every minute instead. It’s free and reliable, and replies take up to a minute. Good enough for now.</p>",
+"next": "<p>Text it ideas and decisions to save, add deadline nudges, and have it run my weekly portfolio update.</p>",
 },
 # ================================================================ FINANCE HUB
 {
@@ -320,33 +377,6 @@ PROJECTS = [
 "<p>SnapTrade retired an endpoint in the middle of my build, and it started returning “410 Gone.” Next time I’ll check API changelogs before building, not after.</p>"
 "<p>An Apps Script quirk also made the live app quietly show demo data. I fixed it and learned to test the real-data path, not just the demo. And free account data only refreshes once a day, so live net worth is really yesterday’s shares × today’s prices. Fine for me, wrong for day trading.</p>",
 "next": "<p>A net-worth-over-time chart, and a one-click re-login when a bank connection expires.</p>",
-},
-# ================================================================ CLAUDE DOOR
-{
-"slug": "claude-door", "cat": "build", "status": "live", "featured": True,
-"title": "Claude Door",
-"kicker": "My own 24/7 AI assistant on Telegram. It knows my projects and priorities, and it texts me first.",
-"card": "A personal AI assistant I text on Telegram. It knows my projects and priorities, sends me a 7 AM brief, and works with my laptop closed. It costs me $0.",
-"when": "Nov 2026 – Present", "role": "Solo builder",
-"stack": ["Google Apps Script", "Telegram Bot API", "Claude API", "Google Calendar", "Gmail"],
-"sections": [
-("Why I built it",
-"<p>My biggest time sink with AI was re-explaining myself in every new chat. So I wrote down everything an assistant would need to know: my projects, priorities, school and how I like to work. Claude Door puts that on my phone, and it works even when my laptop is closed.</p>"),
-("What it does",
-"<ul class='feat'>"
-"<li><b>Answers questions</b> using my own context files, so I never start from zero.</li>"
-"<li><b>Texts me first</b>: a 7 AM brief with my calendar, personal email, top priority and a daily nudge, plus a Sunday evening reminder to update this portfolio.</li>"
-"<li><b>Simple commands</b>: /brief, /pause, /resume, /status, /refresh.</li>"
-"</ul>"),
-("How it’s built",
-"<p>Google Apps Script checks Telegram for new messages every minute and answers with Claude Haiku, on my own API key. It costs me $0 to run.</p>"
-"<p><b>Security was part of the design.</b> It only answers my Telegram account, and anyone else who messages it gets logged. Keys live in Script Properties, not in the code. My SilverStay work stays out of it completely, because that data doesn’t belong in a chat app.</p>" + VIBE),
-],
-"demo": None,
-"results": [("24/7","even with my laptop closed"),("$0","to run"),("1","person it answers: me")],
-"honest":
-"<p>The first version used a webhook, where Telegram pushes each message to my script. Apps Script answers those with a redirect, Telegram treated that as a failure and retried forever, and every new message got stuck behind it. I switched to checking for messages every minute instead. It’s free and reliable, and replies take up to a minute. Good enough for now.</p>",
-"next": "<p>Text it ideas and decisions to save, add deadline nudges, and have it run my weekly portfolio update.</p>",
 },
 # ================================================================ COMMAND CENTER
 {
